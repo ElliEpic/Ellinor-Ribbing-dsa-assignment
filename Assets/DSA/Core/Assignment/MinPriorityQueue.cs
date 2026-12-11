@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
 
 namespace FrontierDispatch.Core
 {
@@ -11,8 +10,6 @@ namespace FrontierDispatch.Core
     ///
     /// Items with lower integer priority values should be returned before
     /// items with higher priority values.
-    ///
-    /// This class is intentionally incomplete in the assignment starter.
     /// </summary>
     public sealed class MinPriorityQueue<T>
     {
@@ -31,10 +28,9 @@ namespace FrontierDispatch.Core
         /// </summary>
         public void Enqueue(T item, int priority)
         {
-            // TODO: insert the new entry and restore the min-heap invariant.
-          _heap.Add (new Entry(item, priority));
-          SiftUp(_heap.Count - 1);
-          }
+            _heap.Add(new Entry(item, priority));
+            SiftUp(_heap.Count - 1);
+        }
 
         /// <summary>
         /// Returns the minimum-priority item without removing it.
@@ -42,15 +38,14 @@ namespace FrontierDispatch.Core
         /// <exception cref="InvalidOperationException">
         /// Thrown when the queue is empty.
         /// </exception>
-        public T Peek() 
+        public T Peek()
         {
-            // TODO: return the current minimum without changing the queue.
             if (_heap.Count == 0)
             {
-                throw new InvalidOperationException("Queue is fkn empty");
+                throw new InvalidOperationException("Queue is empty.");
             }
 
-            return _heap[0].Item; 
+            return _heap[0].Item;
         }
 
         /// <summary>
@@ -59,86 +54,88 @@ namespace FrontierDispatch.Core
         /// <exception cref="InvalidOperationException">
         /// Thrown when the queue is empty.
         /// </exception>
-        public T Dequeue(){
-            //TODO: remove the minimum item and restore the min-heap invariant.
-
-            var returnValue = _heap[0].Item;
-
-            _heap[0] = _heap[_heap.Count-1];
-            
-            
-            return returnValue;
-        }
-
-        /// <summary>
-        /// Stores one item together with the priority used by the heap.
-        /// </summary>
-        ///
-
-        public void SiftUp(int index) // 
+        public T Dequeue()
         {
-            while (true)
+            if (_heap.Count == 0)
             {
-                int parent = GetParent(index);
-
-                if (_heap[parent].Priority <= _heap[index].Priority) //
-                {
-                    return;
-                    
-                }
-                
-                SwapIndex(index, parent);
-                index = parent;
+                throw new InvalidOperationException("Queue is empty.");
             }
             
-        }
-         
-        public void SiftDown(int index)
-        {
-            while (true)
+            Entry result = _heap[0];
+            int lastIndex = _heap.Count - 1;
+            _heap[0] = _heap[lastIndex];
+            _heap.RemoveAt(lastIndex);
+            
+            if (_heap.Count > 0)
             {
-                int leftChild = GetLeftChild(index);
-                int rightChild = GetRightChild(index);
-                
-               
-                if (leftChild >= _heap.Count) //If left child is higher than the last index of the hierarchy
+                SiftDown(0);
+            }
+
+            return result.Item;
+        }
+
+        private void SiftUp(int index)
+        {
+            while (index > 0)
+            {
+                int parentIndex = ParentIndex(index);
+                if (_heap[parentIndex].Priority <= _heap[index].Priority)
                 {
-                    return; 
+                    break;
                 }
 
-                int smallestChild = leftChild;
-                if(rightChild < _heap.Count && _heap[rightChild].Priority < _heap[leftChild].Priority)
-                {
-                    smallestChild = rightChild;
-                }
-
-                index = smallestChild;
-                
+                Swap(index, parentIndex);
+                index = parentIndex;
             }
         }
 
-        public int GetParent(int index) //
+        private void SiftDown(int index)
         {
-            return (index - 1) /  2;
+            while (LeftChildIndex(index) < _heap.Count)
+            {
+                int smallerChildIndex = LeftChildIndex(index);
+                int rightChildIndex = RightChildIndex(index);
+
+                if (rightChildIndex < _heap.Count && _heap[rightChildIndex].Priority < _heap[smallerChildIndex].Priority)
+                {
+                    smallerChildIndex = rightChildIndex;
+                }
+
+                if (_heap[index].Priority <= _heap[smallerChildIndex].Priority)
+                {
+                    break;
+                }
+
+                Swap(index, smallerChildIndex);
+                index = smallerChildIndex;
+            }
         }
 
-        public int GetLeftChild(int index) // 
+        private static int ParentIndex(int index)
+        {
+            return (index - 1) / 2;
+        }
+        
+        private static int LeftChildIndex(int index)
         {
             return 2 * index + 1;
         }
-
-        public int GetRightChild(int index) //
+        
+        private static int RightChildIndex(int index)
         {
             return 2 * index + 2;
         }
 
-        public void SwapIndex(int a, int b) //
+        private void Swap(int indexA, int indexB)
         {
-            Entry temp = _heap[a] ;
-            _heap[a] = _heap[b];
-            _heap[b] = temp;
+            Entry tempSwap = _heap[indexA];
+            _heap[indexA] = _heap[indexB];
+            _heap[indexB] = tempSwap;
         }
         
+        /// <summary>
+        /// Stores one item together with the priority used by the heap.
+        /// </summary>
         private readonly struct Entry
         {
             public Entry(T item, int priority)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace FrontierDispatch.Core
 {
@@ -39,9 +40,56 @@ namespace FrontierDispatch.Core
 
             MinPriorityQueue<int> minPriorityQueue = new MinPriorityQueue<int>();
             Dictionary<int, int> bestKnownCost = new Dictionary<int, int>();
+            Dictionary<int, int> previousLocation = new Dictionary<int, int>();
             HashSet<int> visited = new HashSet<int>();
+
+
+            int expandedNodesCount = 0;
+            bestKnownCost[startLocationId] = 0;
+            minPriorityQueue.Enqueue(startLocationId, 0);
+
+            while (minPriorityQueue.Count > 0)
+            {
+                int currentLocationId = minPriorityQueue.Dequeue();
+
+                if (visited.Contains(currentLocationId))
+                {
+                    continue;
+                }
+
+                visited.Add(currentLocationId);
+                expandedNodesCount++;
+
+                if (currentLocationId == goalLocationId)
+                {
+                    var path = new List<int>();
+                    int pathLocationId = goalLocationId;
+
+                    while (pathLocationId != startLocationId)
+                    {
+                        path.Add(pathLocationId);
+                        pathLocationId = previousLocation[pathLocationId];
+                    }
+                    
+                    path.Add(startLocationId);
+                    path.Reverse();
+                    return new RouteResult(true, path, bestKnownCost[goalLocationId], expandedNodesCount);
+                }
+                foreach (Connection connection in _world.FindOutgoingConnections(currentLocationId))
+                {
+                    int nextLocationId = connection.ToLocationId;
+                    int costToNextLocation = bestKnownCost[currentLocationId] + connection.TravelCost;
+                    
+                    if (!bestKnownCost.ContainsKey(nextLocationId) || costToNextLocation < bestKnownCost[nextLocationId])
+                    {
+                        bestKnownCost[nextLocationId] = costToNextLocation;
+                        previousLocation[nextLocationId] = currentLocationId;
+                        minPriorityQueue.Enqueue(nextLocationId, costToNextLocation);
+                    }
+                }
+            }
             
-            throw new NotImplementedException();
+            return new RouteResult(false, new List<int>(), 0, expandedNodesCount);
         }
     }
 }
