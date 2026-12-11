@@ -63,7 +63,7 @@ namespace FrontierDispatch.Core
                 
                 visited.Add(currentLocationId);
                 
-                int currentCosts = bestKnownCosts[currentLocationId];
+                int currentCosts = bestKnownCost[currentLocationId];
                 int remainingBudget = maxTravelCost - currentCosts;
 
                 foreach (Connection connection in _world.FindOutgoingConnections(currentLocationId))
@@ -84,7 +84,7 @@ namespace FrontierDispatch.Core
                 }
             }
             
-            return costs;
+            return bestKnownCost;
         }
     }
 }
