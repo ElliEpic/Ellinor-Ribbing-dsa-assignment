@@ -38,8 +38,54 @@ namespace FrontierDispatch.Core
         /// </summary>
         public IReadOnlyDictionary<int, int> FindReachable(int startLocationId, int maxTravelCost)
         {
+            
+            MinPriorityQueue<int> minPriorityQueue = new MinPriorityQueue<int>();
+            Dictionary<int, int> bestKnownCost = new Dictionary<int, int>();
+            HashSet<int> visited = new HashSet<int>();
             // TODO: adapt shortest-path reasoning to the travel-cost budget.
-            throw new NotImplementedException();
+        
+            if (_world.FindLocationById(startLocationId) == null || maxTravelCost < 0) 
+            {
+                return bestKnownCost;
+            }
+            
+            bestKnownCost[startLocationId] = 0;
+            minPriorityQueue.Enqueue(startLocationId, 0);
+
+            while (minPriorityQueue.Count > 0)
+            {
+                int currentLocationId = minPriorityQueue.Dequeue();
+
+                if (visited.Contains(currentLocationId))
+                {
+                    continue;
+                }
+                
+                visited.Add(currentLocationId);
+                
+                int currentCosts = bestKnownCosts[currentLocationId];
+                int remainingBudget = maxTravelCost - currentCosts;
+
+                foreach (Connection connection in _world.FindOutgoingConnections(currentLocationId))
+                {
+                    if (connection.TravelCost > remainingBudget)
+                    {
+                        continue;
+                    }
+
+                    int nextLocationId = connection.ToLocationId;
+                    int costsToNextLocation = currentCosts + connection.TravelCost;
+
+                    if (!bestKnownCost.ContainsKey(nextLocationId) || costsToNextLocation < bestKnownCost[nextLocationId])
+                    {
+                        bestKnownCost[nextLocationId] = costsToNextLocation;
+                        minPriorityQueue.Enqueue(nextLocationId, costsToNextLocation);
+                    }
+                }
+            }
+            
+            return costs;
         }
     }
 }
+    
