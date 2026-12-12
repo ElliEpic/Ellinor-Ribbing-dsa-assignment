@@ -36,15 +36,14 @@ Dijkstra finds the cheapest route. A min-heap selects the next location with the
 and I save cheaper costs and previous locations to rebuild the route. 
 Non-negative travel costs ensure each location’s cheapest cost is final when visited.
 The travel-budget query uses the same search but returns all reachable locations within
-budget nd their cheapest costs It skips roads that exceed the remaining budget and does not store.****
 
 ## 4. Complexity
 
-| Operation r|Complex         |
-| --- | --- |
-| Find location by ID |  O(n)| 
-| Get outgoing connections |  O(n)| 
-| Priority queue enqueue |  O(v+e)m| 
+| Operation|Complexity         |Your representation/algorithm |Short explaination
+| --- | --- | --- | --- |
+| Find location by ID | O(n)| 
+| Get outgoing connections | O(n)| 
+| Priority queue enqueue | O(v+e)n| 
 | Priority queue dequeue-min | O(v+e)n-1| 
 | Route finding | O((v+e)log v)| 
 
@@ -70,13 +69,12 @@ Record reproducible before/after measurements for loading/preparation, repeated 
 
 **Describe one bug, wrong assumption, failed approach, or surprising result and how you investigated it.**
 
-This took longer than I thought to made.
 
 ## 8. Tools and AI assistance
 
 **Briefly describe relevant assistance, if any.**
 
-I only used AI for some help with understanding the assignment. 
+I used AI for some help with understanding the assignment. 
 
 ## 9. VG extension
 
