@@ -36,6 +36,7 @@ Dijkstra finds the cheapest route. A min-heap selects the next location with the
 and I save cheaper costs and previous locations to rebuild the route. 
 Non-negative travel costs ensure each location’s cheapest cost is final when visited.
 The travel-budget query uses the same search but returns all reachable locations within
+budget nd their cheapest costs It skips roads that exceed the remaining budget and does not store.
 
 ## 4. Complexity
 
