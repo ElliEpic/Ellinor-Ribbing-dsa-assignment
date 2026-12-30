@@ -65,7 +65,14 @@ The reachability query works in a similar way, but intead of finding the cheapes
 
 ## 5. Correctness and testing
 
-Important tests/edge cases and what they demonstrate.
+**Important tests/edge cases and what they demonstrate.**
+
+| Test | Motive | Result |
+| --- | --- | --- |
+| --- | --- | --- |
+| --- | --- | --- |
+
+
 
 ## 6. Performance investigation
 
