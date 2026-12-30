@@ -76,16 +76,31 @@ The reachability query works in a similar way, but intead of finding the cheapes
 
 ## 6. Performance investigation
 
-Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.
+**Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.**
 
-| Measurement | Start | Completed | 
+### Baseline World Query Workload  
+| Measurement | Before | After |              
 | --- | --- | --- | 
-| Locations | 2500 | | 
-| Connections | 9800 | | 
-| Iterations | 5000 | | 
-| Elapsed1 | 2 ms | | 
-| Elapsed2 | 424 ms | |  
-| Checksum | 6267100 | | 
+| Locations | 2500 | 2500 | 
+| Connections | 9800 | 9800 | 
+| Iterations | 5000 | 5000 | 
+| World Preparation | 1,5074 ms | 2,2118 ms | 
+| World Iteration | 499,0895 ms | 0,3655 ms |  
+| Preparation Allocation | 1 093 112 bytes | 1 607 328 bytes | 
+| Iteration Allocation | 440 040 bytes | 40 bytes |
+| Checksum | 6 267 100 | 6 267 100 |
+
+### Large World Query Workload
+| Measurement | Before | After | 
+| --- | --- | --- | 
+| Locations | 40 000 | 40 000 | 
+| Connections | 159 200 | 159 200| 
+| Iterations | 5000 | 5000 | 
+| World Preparation | 7,0507 ms | 25,168 ms | 
+| World Iteration | 8247,7908 ms | 0,7143 ms |  
+| Preparation Allocation | 17 596 544 bytes | 26 410 320 bytes | 
+| Iteration Allocation | 448 056 bytes | 40 bytes |
+| Checksum | 99 787 400 | 99 787 400 |
 
 Which change had the largest measured effect, and why do you think it helped?
  Did any improvement trade additional memory for execution time, or vice versa?
