@@ -62,8 +62,8 @@ static void RunBaseline()
     Console.WriteLine($"Locations: {world.Locations.Count}");
     Console.WriteLine($"Connections: {world.Connections.Count}");
     Console.WriteLine($"Iterations: {iterations}");
-    Console.WriteLine($"World Preparation: {TimerMediumWorldPrep.ElapsedMilliseconds} ms");
-    Console.WriteLine($"World Iteration: {TimerMediumWorldIterate.ElapsedMilliseconds} ms");
+   Console.WriteLine($"World Preparation: {TimerMediumWorldPrep.Elapsed.TotalMilliseconds} ms");
+    Console.WriteLine($"World Iteration: {TimerMediumWorldIterate.Elapsed.TotalMilliseconds} ms");
     Console.WriteLine($"Preparation Allocation: {MediumPrepAllocation} bytes");
     Console.WriteLine($"Iteration Allocation: {MediumIterationAllocation} bytes");
     Console.WriteLine($"Checksum: {checksum}");
@@ -108,8 +108,8 @@ static void RunBaseline()
     Console.WriteLine($"Locations: {LargeWorld.Locations.Count}");
     Console.WriteLine($"Connections: {LargeWorld.Connections.Count}");
     Console.WriteLine($"Iterations: {iterations}");
-    Console.WriteLine($"World Preparation: {TimerLargeWorldPrep.ElapsedMilliseconds} ms");
-    Console.WriteLine($"World Iteration: {TimerLargeWorldIterations.ElapsedMilliseconds} ms");
+    Console.WriteLine($"World Preparation: {TimerLargeWorldPrep.Elapsed.TotalMilliseconds} ms");
+    Console.WriteLine($"World Iteration: {TimerLargeWorldIterations.Elapsed.TotalMilliseconds} ms");
     Console.WriteLine($"Preparation Allocation: {LargePrepAllocation} bytes");
     Console.WriteLine($"Iteration Allocation: {LargeIterationAllocation} bytes");
     Console.WriteLine($"Checksum: {checksum}");
