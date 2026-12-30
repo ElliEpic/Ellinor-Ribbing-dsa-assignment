@@ -26,7 +26,7 @@ namespace FrontierDispatch.Tests
             Assert.That(queue.Dequeue(), Is.EqualTo("cheap"));
         }
 
-        [Test, Ignore("Phase 4: enable when implementing Dijkstra route finding.")]
+        [Test] //("Phase 4: enable when implementing Dijkstra route finding.")
         public void Dijkstra_StartEqualsGoal_ReturnsZeroCostRoute()
         {
             var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateSmall());
@@ -36,13 +36,29 @@ namespace FrontierDispatch.Tests
             Assert.That(result.LocationIds, Is.EqualTo(new[] { 0 }));
         }
 
-        [Test, Ignore("Phase 5: enable when implementing bounded reachability.")]
+        [Test] //("Phase 5: enable when implementing bounded reachability.")
         public void Reachability_ZeroBudget_IncludesStartAtZeroCost()
         {
             var query = new ReachabilityQuery(WorldDatasetFactory.CreateSmall());
             var result = query.FindReachable(0, 0);
             Assert.That(result.ContainsKey(0), Is.True);
             Assert.That(result[0], Is.EqualTo(0));
+        }
+
+        //MY TESTS BELOW :)))
+
+        [Test] // Checks that the priority queue removes the item with the lowest priority first
+        public void PriorityQueue_MultipleDequeue_ReturnsItemsInPriorityOrder()
+        {
+            var queue = new MinPriorityQueue<string>();
+
+            queue.Enqueue("expensive", 9);
+            queue.Enqueue("medium", 5);
+            queue.Enqueue("cheap", 2);
+
+            Assert.That(queue.Dequeue(), Is.EqualTo("cheap"));
+            Assert.That(queue.Dequeue(), Is.EqualTo("medium"));
+            Assert.That(queue.Dequeue(), Is.EqualTo("expensive"));                 
         }
     }
 }

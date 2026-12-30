@@ -44,13 +44,24 @@ The reachability query works in a similar way, but intead of finding the cheapes
 
 ## 4. Complexity
 
-| Operation | Your representation/algorithm | Complexity | Short explaination |
-| --- | --- | --- | --- |
-| Find location by ID | --- | O(n) | --- | 
-| Get outgoing connections | --- | O(n) | --- |
-| Priority queue enqueue | --- | O(v+e)n | --- |
-| Priority queue dequeue-min | --- | O(v+e)n-1 | --- |
-| Route finding | --- | O((v+e)log v) | --- |
+`O` = *Order of growth*, decribes how an algorithm's work grows. 
+
+`v` = The number of locations.
+
+`e` = The number of connections. 
+
+`n` = The number of items.
+
+`log` = Logarithmic growth (slowly increasing steps).
+
+
+| Operation / Workload | Before | After | Expected complexity | Reason / Interpretation |
+| --- | --- | --- | --- | --- |
+| Find location by ID | Scanning through all locations | Look up the ID in a dictionary | O(n) → O(1) | Using a dictionary allows the program to find a location directly using its ID instead of searching through every location in the array. This reduces the expected lookup time from O(n) to O(1). | 
+| Get outgoing connections | Go through all the connections | Dictionary stores outgoing connections  | O(e) → O(1) | Before, the program had to go through all the connections to find which ones belonged to which specific location. Now I already have a dictionery that stores the outgoing connections for each location, so therefore the lookup is expected O(1) when retrieving the list. |
+| Priority queue enqueue | Incomplete | Add an item and move it up to the heap | O(log n) | When a new item is added, it is placed at the end of the heap. It then compares its priority with its parent and moves upwards if necessary, until it reaches the correct position. |
+| Priority queue dequeue-min | Incomplete | Remove the root and move the replacement down the heap | O(log n) | The item with the lowest priority is removed from the root. The last item takes its place and moves down the heap until the correct order is restored. |
+| Route finding | Incomplete | Dijkstra's algorithm using a binary min-heap | O((v+e)log v) | Dijkstra checks locations and their outgoing connections to find the cheapest route. The binary min-heap helps with selecting the location with the lowest known travel cost, making the search more efficient. |
 
 ## 5. Correctness and testing
 
@@ -60,7 +71,7 @@ Important tests/edge cases and what they demonstrate.
 
 Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.
 
-| Operation/Workload | Start|Completed|
+| Measurement | Start | Completed | 
 | --- | --- | --- | 
 | Locations | 2500 | | 
 | Connections | 9800 | | 
@@ -68,6 +79,11 @@ Record reproducible before/after measurements for loading/preparation, repeated 
 | Elapsed1 | 2 ms | | 
 | Elapsed2 | 424 ms | |  
 | Checksum | 6267100 | | 
+
+Which change had the largest measured effect, and why do you think it helped?
+ Did any improvement trade additional memory for execution time, or vice versa?
+ Why is an asymptotically better approach not guaranteed to be faster for every tiny input?
+ What would you investigate next if the world became much larger?
 
 
 ## 7. Development reflection
