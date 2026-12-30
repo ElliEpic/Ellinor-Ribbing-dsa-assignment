@@ -26,13 +26,14 @@ Optimizing the search algorithm.
 
 **Describe important changes/retained choices, operations affected, and time/memory trade-offs.**
 
-For faster and more efficient lookups, I added dictionaries so I can find a location and connections diractly by its Unique ID, insted of having to go though every single item in the list from top to bottom until the right location is found, especially if the Array includes a large amount of data.  I instead storinv information though a key and a value with the information i want. 
+For faster and more efficient lookups, I added dictionaries so I can find a location and connections diractly by its Unique ID, insted of having to go though every single item in the list from top to bottom until the right location is found, especially if the Array includes a large amount of data.  I instead store information through a key and a value with the information i want. If a location does not exist, it returns <t>null</t>
+
+
 
 The Arrays are kept so I can have full access to the connections and locations and still go through them. The setup of adding dictionaries uses more time and memmory, but the trade-off being faster lookups. 
 
 Since the dictionaries are built when the world is created, it can be reused and doesn't need to be reapeatedly implemented.
 
-// Add information about binary search
 
 
 ## 3. Algorithms and adaptation
