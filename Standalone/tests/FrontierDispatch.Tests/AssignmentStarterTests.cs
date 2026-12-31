@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using FrontierDispatch.Core;
+using System.Collections.Generic;
 
 namespace FrontierDispatch.Tests
 {
@@ -59,6 +60,33 @@ namespace FrontierDispatch.Tests
             Assert.That(queue.Dequeue(), Is.EqualTo("cheap"));
             Assert.That(queue.Dequeue(), Is.EqualTo("medium"));
             Assert.That(queue.Dequeue(), Is.EqualTo("expensive"));                 
+        }
+        
+        [Test] //Testing if the indirect route is cheaper than the direct route
+        public void Dijkstra_IndirectRouteCheaperThanDirect_ReturnsCheapestRoute()
+        {
+            var locations = new List<Location>
+            {
+                new Location(0, "A", new WorldPosition(0, 0), "Outpost"),
+                new Location(1, "B", new WorldPosition(1, 0), "Outpost"),
+                new Location(2, "C", new WorldPosition(2, 0), "Outpost")
+            };
+
+            var connections = new List<Connection>
+            {
+                new Connection(0, 2, 10),
+                new Connection(0, 1, 1),
+                new Connection(1, 2, 1)
+            };
+
+            var world = new WorldData(locations, connections);
+            var finder = new DijkstraRouteFinder(world);
+
+            RouteResult result = finder.FindRoute(0, 2);
+
+            Assert.That(result.Found, Is.True);
+            Assert.That(result.TotalCost, Is.EqualTo(2));
+            Assert.That(result.LocationIds, Is.EqualTo(new[] { 0, 1, 2 }));
         }
     }
 }
