@@ -89,6 +89,7 @@ The reachability query works in a similar way, but intead of finding the cheapes
 | Preparation Allocation | 1 093 112 bytes | 1 607 328 bytes | 
 | Iteration Allocation | 440 040 bytes | 40 bytes |
 | Checksum | 6 267 100 | 6 267 100 |
+|
 
 ### Large World Query Workload
 | Measurement | Before | After | 
@@ -101,16 +102,24 @@ The reachability query works in a similar way, but intead of finding the cheapes
 | Preparation Allocation | 17 596 544 bytes | 26 410 320 bytes | 
 | Iteration Allocation | 448 056 bytes | 40 bytes |
 | Checksum | 99 787 400 | 99 787 400 |
+|
 
-Which change had the largest measured effect, and why do you think it helped?
- Did any improvement trade additional memory for execution time, or vice versa?
- Why is an asymptotically better approach not guaranteed to be faster for every tiny input?
- What would you investigate next if the world became much larger?
+- **Which change had the largest measured effect, and why do you think it helped?**
+
+
+- **Did any improvement trade additional memory for execution time, or vice versa?**
+
+
+- **Why is an asymptotically better approach not guaranteed to be faster for every tiny input?**
+
+
+- **What would you investigate next if the world became much larger?**
 
 
 ## 7. Development reflection
 
 **Describe one bug, wrong assumption, failed approach, or surprising result and how you investigated it.**
+
 
 
 ## 8. Tools and AI assistance
